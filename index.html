@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <style>
+        body {
+            text-align: center;
+        }
+
+        .container {
+            border: 1px solid black;
+            width: 300px;
+            margin: 100px auto;
+            background-color: gray;
+            border-radius: 10px;
+            padding: 20px;
+        }
+
+        #mensagem {
+            color: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Login</h1>
+
+    <input type="text" id="usuario" placeholder="Usuário"><br><br>
+    <input type="password" id="senha" placeholder="Senha"><br><br>
+
+    <button onclick="validarLogin()">Entrar</button>
+
+    <p id="mensagem"></p>
+</div>
+<script src="Calculo.js"></script>
+<script>
+    function validarLogin() {
+        let usuario = document.getElementById("usuario").value;
+        let senha = document.getElementById("senha").value;
+        let mensagem = document.getElementById("mensagem");
+
+        if (usuario === "" || senha === "") {
+            mensagem.innerText = "Preencha todos os campos.";
+            return;
+        }
+
+        if (usuario === "admin" && senha === "123") {
+            alert("Login feito com sucesso!");
+            window.location.href = "Pag_Calculadora.html";
+        } else {
+            mensagem.innerText = "Usuário ou senha incorretos.";
+        }
+    }
+    
+</script>
+
+</body>
+</html>
